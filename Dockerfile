@@ -10,7 +10,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Composer dependencies
-FROM serversideup/php:8.3-cli AS composer-builder
+FROM serversideup/php:8.4-cli AS composer-builder
 
 USER root
 WORKDIR /app
@@ -25,7 +25,7 @@ COPY . .
 RUN composer dump-autoload --optimize --no-dev
 
 # Stage 3: Production image
-FROM serversideup/php:8.3-fpm-nginx
+FROM serversideup/php:8.4-fpm-nginx
 
 ENV PHP_OPCACHE_ENABLE=1
 
